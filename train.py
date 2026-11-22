@@ -63,6 +63,18 @@ def parse_args():
 
     return args
 
+
+def freeze_bn_statistics(module, inputs):
+    for layer in module.modules():
+        if isinstance(layer, (
+                torch.nn.BatchNorm1d,
+                torch.nn.BatchNorm2d,
+                torch.nn.BatchNorm3d,
+                torch.nn.SyncBatchNorm,
+        )):
+            layer.eval()
+
+
 def main():
     args = parse_args()
     print(args.config)
@@ -160,29 +172,37 @@ def main():
     model = torch.nn.SyncBatchNorm.convert_sync_batchnorm(model) 
 
     all_open = True
-    if 'freeze_backbone' in cfg and cfg['freeze_backbone']:
+    if cfg.get('freeze_backbone', False):
         all_open = False
         for name, p in model.named_parameters():
             if not name.startswith("head.") and not name.startswith("vit.projs"):
                 p.requires_grad = False
-    elif 'freeze_cnn' in cfg and cfg['freeze_cnn']:
+    elif cfg.get('freeze_cnn', False):
         all_open = False
         for name, p in model.named_parameters():
             if name.startswith("extractor."):
                 p.requires_grad = False
-    elif 'freeze_vit' in cfg and cfg['freeze_vit']:
+    elif cfg.get('freeze_vit', False):
         all_open = False
         for name, p in model.named_parameters():
             if name.startswith("vit.") and not name.startswith("vit.projs"):
                 p.requires_grad = False
+
     print("=" * 60)
+
     if all_open:
         print("Entire network open for training.")
     else:
         print("After freezing - current status:")
         for name, p in model.named_parameters():
             print(f'{name}: requires_grad = {p.requires_grad}')
+
     print("=" * 60)
+
+    if cfg.get('freeze_extractor_batchnorm', False):
+        model.extractor.register_forward_pre_hook(freeze_bn_statistics)
+        print("CNN BatchNorm running statistics will remain fixed.")
+        print("=" * 60)
 
     datasets = [build_dataset(cfg.data.train)]
     if len(cfg.workflow) == 2:
