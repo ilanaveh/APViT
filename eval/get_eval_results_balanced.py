@@ -17,7 +17,7 @@ from tools import test
 save2file = True
 append2existing = True
 file_name = 'results_balanced'
-save_per_image_results = True
+save_per_image_results = False
 force_no_pooling_in_test = False
 use_fixed_models = False  # Evaluate each RAF_blur{pt} model at every test blur.
 
@@ -26,10 +26,10 @@ class_n = [162, 160, 74, 478, 1185, 329, 680]
 
 # blurs = np.arange(17)
 # blurs = [0, 1, 2, 4, 8, 16, 32, 64, 128]
-blurs = range(15)
+blurs = [16]
 # pt_blurs = ['0', '8', '0-8', '4', '0-4', '4-8', '2', '0-16']
 # pt_blurs = ['0', '8', '0-8', '4-8', '2-8']
-pt_blurs = ['12', '0-12', '16', '0-16']
+pt_blurs = ['16', '0-16']
 fr_suf = '_freeze'   # '_freeze' / ''
 irse_suf = '_irse'   # '_irse' / ''
 if use_fixed_models:
