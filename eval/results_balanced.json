@@ -844,5 +844,57 @@
  "RAF_blur16_pretrained0-16_irse_freeze": {
   "test_16_acc": 56.73,
   "test_16_sem": 1.26
+ },
+ "RAF_blur16_pretrained12_irse_freeze": {
+  "test_16_acc": 51.75,
+  "test_16_sem": 1.25
+ },
+ "RAF_blur32_pretrained12_irse_freeze": {
+  "test_32_acc": 33.73,
+  "test_32_sem": 1.1
+ },
+ "RAF_blur32_pretrained16_irse_freeze": {
+  "test_32_acc": 36.77,
+  "test_32_sem": 1.15
+ },
+ "RAF_blur32_pretrained0-12_irse_freeze": {
+  "test_32_acc": 30.44,
+  "test_32_sem": 1.07
+ },
+ "RAF_blur32_pretrained0-16_irse_freeze": {
+  "test_32_acc": 32.59,
+  "test_32_sem": 1.07
+ },
+ "RAF_blur64_pretrained12_irse_freeze": {
+  "test_64_acc": 20.17,
+  "test_64_sem": 0.81
+ },
+ "RAF_blur64_pretrained16_irse_freeze": {
+  "test_64_acc": 21.12,
+  "test_64_sem": 0.84
+ },
+ "RAF_blur64_pretrained0-12_irse_freeze": {
+  "test_64_acc": 23.69,
+  "test_64_sem": 0.94
+ },
+ "RAF_blur64_pretrained0-16_irse_freeze": {
+  "test_64_acc": 22.47,
+  "test_64_sem": 0.88
+ },
+ "RAF_blur128_pretrained12_irse_freeze": {
+  "test_128_acc": 18.62,
+  "test_128_sem": 0.73
+ },
+ "RAF_blur128_pretrained16_irse_freeze": {
+  "test_128_acc": 18.75,
+  "test_128_sem": 0.74
+ },
+ "RAF_blur128_pretrained0-12_irse_freeze": {
+  "test_128_acc": 19.28,
+  "test_128_sem": 0.77
+ },
+ "RAF_blur128_pretrained0-16_irse_freeze": {
+  "test_128_acc": 19.16,
+  "test_128_sem": 0.77
  }
 }
