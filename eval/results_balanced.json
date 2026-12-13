@@ -960,5 +960,17 @@
  "RAF_blur15_pretrained0-16_irse_freeze": {
   "test_15_acc": 57.67,
   "test_15_sem": 1.27
+ },
+ "RAF_blur24_pretrained0_irse_freeze": {
+  "test_24_acc": 29.42,
+  "test_24_sem": 1.06
+ },
+ "RAF_blur24_pretrained16_irse_freeze": {
+  "test_24_acc": 41.87,
+  "test_24_sem": 1.21
+ },
+ "RAF_blur24_pretrained0-16_irse_freeze": {
+  "test_24_acc": 44.75,
+  "test_24_sem": 1.19
  }
 }
