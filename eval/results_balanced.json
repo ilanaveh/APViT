@@ -1097,7 +1097,10 @@
   "test_28_acc": 32.67,
   "test_28_sem": 1.06
  },
- "RAF_blur28_pretrained8_irse_freeze": {},
+ "RAF_blur28_pretrained8_irse_freeze": {
+  "test_28_acc": 35.38,
+  "test_28_sem": 1.14
+ },
  "RAF_blur28_pretrained8-16_irse_freeze": {},
  "RAF_blur30_pretrained0_irse_freeze": {
   "test_30_acc": 27.0,
@@ -1119,6 +1122,9 @@
   "test_30_acc": 31.25,
   "test_30_sem": 1.06
  },
- "RAF_blur30_pretrained8_irse_freeze": {},
+ "RAF_blur30_pretrained8_irse_freeze": {
+  "test_30_acc": 34.53,
+  "test_30_sem": 1.13
+ },
  "RAF_blur30_pretrained8-16_irse_freeze": {}
 }
