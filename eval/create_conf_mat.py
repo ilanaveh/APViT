@@ -8,16 +8,16 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from tools import test
 
 
-model_name = 'RAF_blur8_pretrained0-8_freeze_fix_projs'
+model_name = 'RAF_blur8_irse_freeze'
 test_blur = 8
 
 # results = test.main(['../configs/apvit/RAF_terminal_deit.py', f'../work_dirs/{model_name}/epoch_40.pth',
 #                      '--return_labels', '--metric', 'save_result', '--test_blur', str(test_blur)])
-results = test.main(['../configs/apvit/RAF_no_pooling.py', f'../work_dirs/{model_name}/epoch_40.pth',
-                     '--return_labels', '--test_blur', str(test_blur)])
+# results = test.main(['../configs/apvit/RAF_no_pooling.py', f'../work_dirs/{model_name}/epoch_40.pth',
+#                      '--return_labels', '--test_blur', str(test_blur)])
 # results = test.main(['../configs/apvit/RAF_terminal_deit.py', f'../work_dirs/{model_name}/epoch_40.pth',
 #                      '--return_labels', '--test_blur', str(test_blur)])
-# results = test.main(['configs/apvit/RAF_blur8.py', f'work_dirs/{model_name}/epoch_40.pth', '--return_labels'])
+results = test.main(['../configs/apvit/RAF_blur8_irse_freeze.py', f'../work_dirs/{model_name}/epoch_40.pth', '--return_labels', '--test_blur', str(test_blur)])
 CLASSES = np.unique(results['target_class'])
 
 breakdown = {c_tar: {c_pred: 0 for c_pred in CLASSES} for c_tar in CLASSES}
