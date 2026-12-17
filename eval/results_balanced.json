@@ -1216,5 +1216,69 @@
   "test_128_sem": 0.8
  },
  "RAF_blur128_pretrained4-12_irse_freeze": {},
- "RAF_blur128_pretrained4-16_irse_freeze": {}
+ "RAF_blur128_pretrained4-16_irse_freeze": {},
+ "RAF_blur8_mask_mouth_irse_freeze": {
+  "test_8_acc": 46.49,
+  "test_8_sem": 1.24
+ },
+ "RAF_blur8_mask_mouth_patches_irse_freeze": {
+  "test_8_acc": 47.15,
+  "test_8_sem": 1.23
+ },
+ "RAF_blur8_mask_eyes_irse_freeze": {
+  "test_8_acc": 50.0,
+  "test_8_sem": 1.24
+ },
+ "RAF_blur8_mask_eyes_patches_irse_freeze": {
+  "test_8_acc": 50.3,
+  "test_8_sem": 1.24
+ },
+ "RAF_blur8_mask_nose_irse_freeze": {
+  "test_8_acc": 49.25,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_nose_patches_irse_freeze": {
+  "test_8_acc": 52.9,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_forehead_irse_freeze": {
+  "test_8_acc": 56.6,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_mouth_eyes_irse_freeze": {
+  "test_8_acc": 36.34,
+  "test_8_sem": 1.13
+ },
+ "RAF_blur8_mask_mouth_pretrained0-8_irse_freeze": {
+  "test_8_acc": 58.14,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_mouth_patches_pretrained0-8_irse_freeze": {
+  "test_8_acc": 60.38,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_eyes_pretrained0-8_irse_freeze": {
+  "test_8_acc": 59.57,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_eyes_patches_pretrained0-8_irse_freeze": {
+  "test_8_acc": 57.41,
+  "test_8_sem": 1.26
+ },
+ "RAF_blur8_mask_forehead_pretrained0-8_irse_freeze": {
+  "test_8_acc": 67.13,
+  "test_8_sem": 1.25
+ },
+ "RAF_blur8_mask_mouth_eyes_pretrained0-8_irse_freeze": {
+  "test_8_acc": 34.45,
+  "test_8_sem": 1.1
+ },
+ "RAF_blur8_mask_nose_pretrained0-8_irse_freeze": {
+  "test_8_acc": 57.98,
+  "test_8_sem": 1.27
+ },
+ "RAF_blur8_mask_nose_patches_pretrained0-8_irse_freeze": {
+  "test_8_acc": 63.51,
+  "test_8_sem": 1.25
+ }
 }

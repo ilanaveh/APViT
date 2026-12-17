@@ -27,7 +27,7 @@ class_n = [162, 160, 74, 478, 1185, 329, 680]
 # blurs = np.arange(17)
 # blurs = [0, 1, 2, 4, 8, 16, 32, 64, 128]
 # blurs = [0, 12, 16, 32, 64, 128]
-blurs = [0, 1, 2, 4, 8, 16, 32, 64, 128]
+blurs = [8]
 # pt_blurs = ['0', '8', '0-8', '4', '0-4', '4-8', '2', '0-16']
 # pt_blurs = ['0', '8', '0-8', '4-8', '2-8']
 pt_blurs = ['0', '16', '0-16', '12', '0-12', '8', '0-16', '2-12', '2-16']
@@ -38,7 +38,24 @@ if use_fixed_models:
 else:
     model_names = [f'RAF_blur{bl}_pretrained{pt_bl}{irse_suf}{fr_suf}' for bl in blurs for pt_bl in pt_blurs]
 
-
+model_names = [
+    'RAF_blur8_mask_mouth_irse_freeze',
+    'RAF_blur8_mask_mouth_patches_irse_freeze',
+    'RAF_blur8_mask_eyes_irse_freeze',
+    'RAF_blur8_mask_eyes_patches_irse_freeze',
+    'RAF_blur8_mask_nose_irse_freeze',
+    'RAF_blur8_mask_nose_patches_irse_freeze',
+    'RAF_blur8_mask_forehead_irse_freeze',
+    'RAF_blur8_mask_mouth_eyes_irse_freeze',
+    'RAF_blur8_mask_mouth_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_mouth_patches_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_eyes_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_eyes_patches_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_forehead_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_mouth_eyes_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_nose_pretrained0-8_irse_freeze',
+    'RAF_blur8_mask_nose_patches_pretrained0-8_irse_freeze',
+]
 suf = '_fix_projs'  # uncomment for 'RAF_blur8_pretrained0-8_freeze_fix_projs' model.
 # suf = ''  # comment for 'RAF_blur8_pretrained0-8_freeze_fix_projs' model.
 
@@ -47,7 +64,7 @@ if 'RAF_blur8_pretrained0-8_freeze' in model_names:
 
 if not use_fixed_models:
     for i, mdl in enumerate(model_names):
-        if mdl.split('blur')[1].split('_')[0] == mdl.split('pretrained')[1].split('_')[0]:
+        if ('pretrained' in mdl) and (mdl.split('blur')[1].split('_')[0] == mdl.split('pretrained')[1].split('_')[0]):
             model_names[i] = mdl.split('_pretrained')[0] + irse_suf + fr_suf
 
 test_blurs = {m: None for m in model_names}  # None for using original config.
